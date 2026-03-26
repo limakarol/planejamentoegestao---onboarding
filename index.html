@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bem-vindo(a) · DICOM FGV</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080f1c;--s1:#0d1525;--s2:#111c30;
+  --teal:#00c2d4;--gold:#f5a623;--emerald:#0ecf8a;--violet:#8b7ff5;--coral:#ff5a6a;
+  --border:rgba(255,255,255,.07);--muted:rgba(255,255,255,.38);
+}
+html,body{min-height:100%;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:#fff}
+a{text-decoration:none;color:inherit}
+.bg-fx{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 55% 40% at 90% 5%,rgba(0,194,212,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 50% at 5% 95%,rgba(139,127,245,.06) 0%,transparent 60%),
+    radial-gradient(ellipse 35% 30% at 50% 50%,rgba(245,166,35,.03) 0%,transparent 70%)}
+
+.topbar{position:sticky;top:0;z-index:100;background:rgba(8,15,28,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.tb-inner{max-width:1100px;margin:0 auto;padding:0 28px;height:52px;display:flex;align-items:center}
+.tb-logo{display:flex;align-items:center;gap:9px}
+.tb-chev{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:10px solid var(--teal)}
+.tb-name{font-size:14px;font-weight:900;letter-spacing:2px}
+.tb-sep{width:1px;height:14px;background:var(--border);margin:0 4px}
+.tb-sub{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.8px;text-transform:uppercase}
+
+.tabs{background:rgba(8,15,28,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:52px;z-index:99}
+.tabs-inner{max-width:1100px;margin:0 auto;padding:0 28px;display:flex}
+.tab{padding:13px 22px;font-size:12px;font-weight:600;color:var(--muted);border:none;background:none;cursor:pointer;letter-spacing:.3px;font-family:inherit;border-bottom:2px solid transparent;transition:.2s;white-space:nowrap}
+.tab:hover{color:rgba(255,255,255,.7)}
+.tab.active{color:#fff;border-bottom-color:var(--teal)}
+
+.page{position:relative;z-index:1}
+.panel{display:none;max-width:1100px;margin:0 auto;padding:36px 28px 72px}
+.panel.active{display:block}
+
+.hero{text-align:center;padding:64px 0 52px;display:flex;flex-direction:column;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(0,194,212,.1);border:1px solid rgba(0,194,212,.22);border-radius:100px;padding:5px 16px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:22px}
+.dot-live{width:5px;height:5px;border-radius:50%;background:#4ADE80;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-h{font-size:clamp(44px,6vw,80px);font-weight:900;line-height:.9;letter-spacing:-3px;margin-bottom:18px}
+.hero-h em{font-style:normal;color:var(--teal)}
+.hero-p{font-size:15px;color:var(--muted);line-height:1.7;max-width:440px;margin-bottom:32px}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#080f1c;padding:13px 30px;border-radius:8px;font-size:12px;font-weight:800;letter-spacing:.8px;cursor:pointer;border:none;font-family:inherit;transition:.2s}
+.hero-cta:hover{background:#00afc0;transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,194,212,.25)}
+
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sec-hd h2{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--muted);white-space:nowrap}
+.sec-hd-line{flex:1;height:1px;background:var(--border)}
+.sec-hd-dot{width:6px;height:6px;border-radius:50%;background:var(--dc,var(--teal));flex-shrink:0}
+
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+
+.lcard{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;transition:.22s;cursor:pointer;position:relative;overflow:hidden}
+.lcard-bar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac,var(--teal));transition:.22s}
+.lcard:hover{border-color:rgba(255,255,255,.15);background:var(--s2);transform:translateX(4px)}
+.lcard:hover .lcard-bar{width:3px}
+.lcard-ico{width:38px;height:38px;border-radius:10px;background:var(--icb,rgba(0,194,212,.1));display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:.2s;position:relative;z-index:1}
+.lcard:hover .lcard-ico{transform:scale(1.08)}
+.lcard-body{flex:1;min-width:0;position:relative;z-index:1}
+.lcard-label{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
+.lcard-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.lcard-arrow{margin-left:auto;font-size:15px;color:rgba(255,255,255,.18);transition:.22s;flex-shrink:0;position:relative;z-index:1}
+.lcard:hover .lcard-arrow{color:var(--ac,var(--teal));transform:translateX(3px)}
+
+.contact-block{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:40px 44px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;position:relative;overflow:hidden;margin-top:48px}
+.contact-block::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(0,194,212,.05);pointer-events:none}
+.contact-block h3{font-size:20px;font-weight:800;margin-bottom:6px;letter-spacing:-.3px}
+.contact-btn{background:var(--teal);color:#080f1c;padding:12px 26px;border-radius:8px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;gap:7px;letter-spacing:.5px;transition:.2s;white-space:nowrap}
+.contact-btn:hover{background:#00afc0;transform:translateY(-2px)}
+
+@media(max-width:640px){.panel{padding:24px 16px 56px}.hero{padding:40px 0 36px}}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+
+<div class="topbar">
+  <div class="tb-inner">
+    <div class="tb-logo">
+      <div class="tb-chev"></div>
+      <span class="tb-name">FGV</span>
+      <div class="tb-sep"></div>
+      <span class="tb-sub">DICOM</span>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" onclick="switchTab('home',this)">✦ Início</button>
+    <button class="tab" onclick="switchTab('dicom',this)">DICOM</button>
+    <button class="tab" onclick="switchTab('fgv',this)">FGV</button>
+    <button class="tab" onclick="switchTab('materiais',this)">Materiais de Trabalho</button>
+    <button class="tab" onclick="switchTab('portais',this)">Portais</button>
+    <button class="tab" onclick="switchTab('contato',this)">Contato</button>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- HOME -->
+  <div class="panel active" id="p-home">
+    <div class="hero">
+      <div class="hero-tag"><div class="dot-live"></div>Onboarding DICOM</div>
+      <h1 class="hero-h">BEM_<br><em>VINDO(A)</em></h1>
+      <p class="hero-p">Que bom receber você aqui na DICOM!</p>
+      <button class="hero-cta" onclick="switchTab('dicom',document.querySelectorAll('.tab')[1])">EXPLORAR &nbsp;→</button>
+    </div>
+  </div>
+
+  <!-- DICOM -->
+  <div class="panel" id="p-dicom">
+    <div class="sec-hd" style="--dc:var(--teal)"><div class="sec-hd-dot"></div><h2>DICOM</h2><div class="sec-hd-line"></div></div>
+    <div class="grid g2">
+      <a href="https://app.powerbi.com/groups/me/apps/2600fed3-7dda-434f-be96-107ff8b555a7/reports/30e9163d-8c71-4020-aec1-75532ad23d73/ReportSection0a85c1fc2c52429a41b5?ctid=79f6b639-ab12-4280-8077-bdbeef869b33&experience=power-bi" target="_blank" class="lcard" style="--ac:var(--teal);--icb:rgba(0,194,212,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">🌐</div>
+        <div class="lcard-body"><div class="lcard-label">Universo DICOM</div><div class="lcard-desc">Conheça a diretoria e sua equipe</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://www18.fgv.br/mailing/planejamento/perfil-areas-dicom/perfis-dicom.pdf" target="_blank" class="lcard" style="--ac:var(--teal);--icb:rgba(0,194,212,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">🗂️</div>
+        <div class="lcard-body"><div class="lcard-label">Perfil das Áreas</div><div class="lcard-desc">Estrutura, funções e responsabilidades</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://www18.fgv.br/mailing/planejamento/organograma/organograma.pdf" target="_blank" class="lcard" style="--ac:var(--teal);--icb:rgba(0,194,212,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">🏗️</div>
+        <div class="lcard-body"><div class="lcard-label">Organograma</div><div class="lcard-desc">Hierarquia e equipes internas</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://readymag.website/u3865168859/4528298/" target="_blank" class="lcard" style="--ac:var(--teal);--icb:rgba(0,194,212,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">⏱️</div>
+        <div class="lcard-body"><div class="lcard-label">Prazos e Serviços</div><div class="lcard-desc">Fluxos de trabalho e SLAs</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://teams.microsoft.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Fapp%2Ff6405520-7907-4464-8f6e-9889e2fb7d8f%3FtemplateInstanceId%3Dfabab7d5-8913-4c6b-803f-d4fa17b124fc%26environment%3D4b57bc6b-f958-e55f-8644-b9fc46b199ee&type=app&deeplinkId=37b17743-47a9-42af-84cf-c5af5b62d34f&directDl=true&msLaunch=true&enableMobilePage=true&suppressPrompt=true" target="_blank" class="lcard" style="--ac:var(--gold);--icb:rgba(245,166,35,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">🤖</div>
+        <div class="lcard-body"><div class="lcard-label">Conheça o TAI</div><div class="lcard-desc">Assistente de inteligência artificial da DICOM</div></div>
+        <span class="lcard-arrow" style="color:rgba(245,166,35,.3)">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- FGV -->
+  <div class="panel" id="p-fgv">
+    <div class="sec-hd" style="--dc:var(--emerald)"><div class="sec-hd-dot"></div><h2>FGV</h2><div class="sec-hd-line"></div></div>
+    <div class="grid g3">
+      <a href="https://portal.fgv.br/etica-e-conformidade" target="_blank" class="lcard" style="--ac:var(--emerald);--icb:rgba(14,207,138,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">📋</div>
+        <div class="lcard-body"><div class="lcard-label">Código de Ética</div><div class="lcard-desc">Princípios e conduta institucional</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://portal.fgv.br/relatorio-anual" target="_blank" class="lcard" style="--ac:var(--emerald);--icb:rgba(14,207,138,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">📊</div>
+        <div class="lcard-body"><div class="lcard-label">Annual Report</div><div class="lcard-desc">Relatório anual da FGV</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://portal.fgv.br" target="_blank" class="lcard" style="--ac:var(--emerald);--icb:rgba(14,207,138,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">🏛️</div>
+        <div class="lcard-body"><div class="lcard-label">Portal FGV</div><div class="lcard-desc">Acesso ao portal institucional</div></div>
+        <span class="lcard-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MATERIAIS -->
+  <div class="panel" id="p-materiais">
+    <div class="sec-hd" style="--dc:var(--gold)"><div class="sec-hd-dot"></div><h2>Materiais de Trabalho</h2><div class="sec-hd-line"></div></div>
+    <div class="grid g3">
+      <a href="https://sites.google.com/view/documentosnormativosdicom/template-plano-de-fundo-virtual-e-outros?authuser=0" target="_blank" class="lcard" style="--ac:var(--gold);--icb:rgba(245,166,35,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">📄</div>
+        <div class="lcard-body"><div class="lcard-label">Templates</div><div class="lcard-desc">Modelos e padrões oficiais</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://runrun.it/pt-BR/user_session/new" target="_blank" class="lcard" style="--ac:var(--gold);--icb:rgba(245,166,35,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">✅</div>
+        <div class="lcard-body"><div class="lcard-label">Runrun.it</div><div class="lcard-desc">Gestão de tarefas e projetos</div></div>
+        <span class="lcard-arrow">↗</span>
+      </a>
+      <a href="https://sites.google.com/view/documentosnormativosdicom/documentos-normativos?authuser=0" target="_blank" class="lcard" style="--ac:var(--gold);--icb:rgba(245,166,35,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">📚</div>
+        <div class="lcard-body"><div class="lcard-label">Guias e Manuais</div><div class="lcard-desc">Documentação e processos internos</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PORTAIS -->
+  <div class="panel" id="p-portais">
+    <div class="sec-hd" style="--dc:var(--violet)"><div class="sec-hd-dot"></div><h2>Portais</h2><div class="sec-hd-line"></div></div>
+    <div class="grid g2">
+      <a href="https://app.powerbi.com/groups/me/apps/2600fed3-7dda-434f-be96-107ff8b555a7/reports/8a071dae-4ea8-413d-8eb9-10585b10d1f9/ReportSection0a85c1fc2c52429a41b5?ctid=79f6b639-ab12-4280-8077-bdbeef869b33&experience=power-bi" target="_blank" class="lcard" style="--ac:var(--violet);--icb:rgba(139,127,245,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">🧠</div>
+        <div class="lcard-body"><div class="lcard-label">Inteligência</div><div class="lcard-desc">Dados, dashboards e insights</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://cliente.apdata.com.br/fgv/" target="_blank" class="lcard" style="--ac:var(--violet);--icb:rgba(139,127,245,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">👤</div>
+        <div class="lcard-body"><div class="lcard-label">RH</div><div class="lcard-desc">Contracheque, benefícios, PREVI</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+      <a href="https://www6.fgv.br/tic/identitymanager/unifiedlogon?id=403e0c0e-fae5-412a-8813-6dd1add13d39" target="_blank" class="lcard" style="--ac:var(--violet);--icb:rgba(139,127,245,.1)">
+        <div class="lcard-bar"></div><div class="lcard-ico">⚙️</div>
+        <div class="lcard-body"><div class="lcard-label">Serviços</div><div class="lcard-desc">Infraestrutura e suporte de TI</div></div>
+        <span class="lcard-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- CONTATO -->
+  <div class="panel" id="p-contato">
+    <div class="sec-hd" style="--dc:var(--teal)"><div class="sec-hd-dot"></div><h2>Contato</h2><div class="sec-hd-line"></div></div>
+    <div class="contact-block">
+      <div>
+        <h3>Dúvidas ou sugestões?</h3>
+      </div>
+      <a href="mailto:cecilia.rodrigues@fgv.br" class="contact-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        ENVIAR E-MAIL
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('p-'+id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
